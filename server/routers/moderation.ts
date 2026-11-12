@@ -1,10 +1,10 @@
 import { and, desc, eq, gt, isNull, sql } from "drizzle-orm";
-import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { router, publicProcedure, protectedProcedure } from "../_core/trpc.js";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { getRequiredDb } from "../db";
-import { moderateContent } from "../contentModeration";
-import { blockedUsers, moderationReports, mutedUsers } from "../../drizzle/schema";
+import { getRequiredDb } from "../db.js";
+import { moderateContent } from "../contentModeration.js";
+import { blockedUsers, moderationReports, mutedUsers } from "../../drizzle/schema.js";
 
 const reportReason = z.enum(["spam", "inappropriate", "harassment", "violence", "hate_speech", "other"]);
 const contentType = z.enum(["post", "video", "comment", "user"]);

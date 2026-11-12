@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { marketplaceRouter } from "./marketplace";
-import * as dbModule from "../db";
+import { marketplaceRouter } from "./marketplace.js";
+import * as dbModule from "../db.js";
 
-vi.mock("../db", () => ({ getDb: vi.fn() }));
+vi.mock("../db.js", () => ({ getDb: vi.fn() }));
 
 const caller = () => marketplaceRouter.createCaller({ user: { id: 42 } } as any);
 

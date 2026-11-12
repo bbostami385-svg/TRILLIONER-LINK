@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
-import { sponsoredPosts, posts, users } from "../../drizzle/schema";
+import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
+import { sponsoredPosts, posts, users } from "../../drizzle/schema.js";
 import { eq, and, sql } from "drizzle-orm";
-import { getDb } from "../db";
+import { getDb } from "../db.js";
 
 export const adsRouter = router({
   // Create sponsored post

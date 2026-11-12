@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
-import { mentions, posts, users } from "../../drizzle/schema";
+import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
+import { mentions, posts, users } from "../../drizzle/schema.js";
 import { eq, and } from "drizzle-orm";
-import { getDb } from "../db";
+import { getDb } from "../db.js";
 
 export const mentionsRouter = router({
   // Add mention to post

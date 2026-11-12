@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { ENV } from "./_core/env";
+import { ENV } from "./_core/env.js";
 
 export type SocialProvider = "google" | "youtube" | "facebook" | "instagram" | "tiktok";
 

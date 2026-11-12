@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { videosRouter } from './videos';
-import * as db from '../db';
+import { videosRouter } from './videos.js';
+import * as db from '../db.js';
 
-vi.mock('../db');
+vi.mock('../db.js');
 
 describe('Videos Router', () => {
   beforeEach(() => {

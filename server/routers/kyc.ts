@@ -1,12 +1,12 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { and, asc, desc, eq, inArray, like, or } from "drizzle-orm";
-import { adminProcedure, protectedProcedure, router } from "../_core/trpc";
-import { getRequiredDb } from "../db";
-import { persistVerificationMedia } from "../verificationMedia";
-import { extractKycOcrSignals, sanitizeKycOcrForStorage } from "../kycOcr";
-import { kycDocuments, kycVerificationRecords, notifications, users } from "../../drizzle/schema";
-import { emitToUser } from "../websocket";
+import { adminProcedure, protectedProcedure, router } from "../_core/trpc.js";
+import { getRequiredDb } from "../db.js";
+import { persistVerificationMedia } from "../verificationMedia.js";
+import { extractKycOcrSignals, sanitizeKycOcrForStorage } from "../kycOcr.js";
+import { kycDocuments, kycVerificationRecords, notifications, users } from "../../drizzle/schema.js";
+import { emitToUser } from "../websocket.js";
 
 export const documentTypeSchema = z.enum(["passport", "driver_license", "national_id", "other"]);
 const metadataSchema = z.record(z.string(), z.unknown()).optional();

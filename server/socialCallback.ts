@@ -1,7 +1,7 @@
 import type { Express, Request, Response } from "express";
 import { z } from "zod";
 import { appRouter } from "./routers.js";
-import { createContext } from "./_core/context";
+import { createContext } from "./_core/context.js";
 
 const providerSchema = z.enum(["google", "youtube", "facebook", "instagram", "tiktok"]);
 

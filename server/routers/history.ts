@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
-import { reels, videos, watchHistory } from "../../drizzle/schema";
+import { protectedProcedure, router } from "../_core/trpc.js";
+import { reels, videos, watchHistory } from "../../drizzle/schema.js";
 import { and, desc, eq } from "drizzle-orm";
-import { getDb } from "../db";
+import { getDb } from "../db.js";
 
 export const historyRouter = router({
   // Add to watch history

@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
-import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
-import { polls, pollOptions } from "../../drizzle/schema";
+import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
+import { polls, pollOptions } from "../../drizzle/schema.js";
 import { and, desc, eq, inArray } from "drizzle-orm";
-import { getDb } from "../db";
+import { getDb } from "../db.js";
 
 export const pollsRouter = router({
   // Create a poll

@@ -1,9 +1,9 @@
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
-import { familyCircleMembers, familyCircles, familyMeetings, users } from "../../drizzle/schema";
-import { getRequiredDb } from "../db";
-import { protectedProcedure, router } from "../_core/trpc";
+import { familyCircleMembers, familyCircles, familyMeetings, users } from "../../drizzle/schema.js";
+import { getRequiredDb } from "../db.js";
+import { protectedProcedure, router } from "../_core/trpc.js";
 
 async function member(db: Awaited<ReturnType<typeof getRequiredDb>>, circleId: number, userId: number) {
   const [row] = await db.select({ id: familyCircleMembers.id, role: familyCircleMembers.role }).from(familyCircleMembers).where(and(eq(familyCircleMembers.circleId, circleId), eq(familyCircleMembers.userId, userId), eq(familyCircleMembers.status, "active"))).limit(1);

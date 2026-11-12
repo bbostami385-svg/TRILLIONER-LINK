@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { calculateLevel, LEVEL_THRESHOLDS } from "./levels";
+import { calculateLevel, LEVEL_THRESHOLDS } from "./levels.js";
 
 describe("Levels router contracts", () => {
   it("keeps all twenty thresholds monotonic", () => {

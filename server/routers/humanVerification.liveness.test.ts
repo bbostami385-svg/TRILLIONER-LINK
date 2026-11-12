@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { humanVerificationRouter } from "./humanVerification";
-import * as dbModule from "../db";
+import { humanVerificationRouter } from "./humanVerification.js";
+import * as dbModule from "../db.js";
 
-vi.mock("../db", () => ({ getRequiredDb: vi.fn() }));
-vi.mock("../verificationMedia", () => ({ persistVerificationMedia: vi.fn(async (value: string) => `https://storage.test/${encodeURIComponent(value)}`) }));
+vi.mock("../db.js", () => ({ getRequiredDb: vi.fn() }));
+vi.mock("../verificationMedia.js", () => ({ persistVerificationMedia: vi.fn(async (value: string) => `https://storage.test/${encodeURIComponent(value)}`) }));
 
 const caller = () => humanVerificationRouter.createCaller({ user: { id: 17, role: "user" } } as any);
 const chain = (value: unknown) => ({ from: vi.fn(() => ({ where: vi.fn(() => ({ limit: vi.fn().mockResolvedValue(value) })) })) });

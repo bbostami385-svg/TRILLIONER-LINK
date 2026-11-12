@@ -1,4 +1,4 @@
-import { invokeLLM, type MessageContent } from "./_core/llm";
+import { invokeLLM, type MessageContent } from "./_core/llm.js";
 
 export type KycExtractedFields = {
   fullName: string | null;

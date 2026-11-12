@@ -1,7 +1,7 @@
 import { count, gte } from "drizzle-orm";
-import { videos } from "../../drizzle/schema";
-import { getRequiredDb } from "../db";
-import { adminProcedure, router } from "../_core/trpc";
+import { videos } from "../../drizzle/schema.js";
+import { getRequiredDb } from "../db.js";
+import { adminProcedure, router } from "../_core/trpc.js";
 
 export const adminMediaRouter = router({
   uploadSummary: adminProcedure.query(async () => {

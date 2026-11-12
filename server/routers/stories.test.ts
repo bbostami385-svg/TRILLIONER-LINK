@@ -1,8 +1,8 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { storiesRouter, isValidStoryShareSource } from './stories';
-import * as db from '../db';
+import { storiesRouter, isValidStoryShareSource } from './stories.js';
+import * as db from '../db.js';
 
-vi.mock('../db');
+vi.mock('../db.js');
 
 describe('Stories Router', () => {
   beforeEach(() => {

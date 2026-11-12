@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { adsRouter } from "./ads";
-import * as db from "../db";
+import { adsRouter } from "./ads.js";
+import * as db from "../db.js";
 
-vi.mock("../db", () => ({ getDb: vi.fn() }));
+vi.mock("../db.js", () => ({ getDb: vi.fn() }));
 
 const selectChain = (value: unknown) => ({ from: vi.fn().mockReturnThis(), where: vi.fn().mockReturnThis(), limit: vi.fn().mockResolvedValue(value) });
 

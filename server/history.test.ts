@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { historyRouter } from "./routers/history";
+import { historyRouter } from "./routers/history.js";
 
 describe("watch history router", () => {
   it("rejects anonymous history reads", async () => {

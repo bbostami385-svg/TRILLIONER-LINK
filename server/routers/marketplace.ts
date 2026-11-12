@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { and, desc, eq, like, or } from "drizzle-orm";
-import { marketplaceProducts, users } from "../../drizzle/schema";
-import { getDb } from "../db";
-import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
+import { marketplaceProducts, users } from "../../drizzle/schema.js";
+import { getDb } from "../db.js";
+import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
 
 const productInput = z.object({
   name: z.string().trim().min(1).max(255),

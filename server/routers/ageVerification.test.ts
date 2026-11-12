@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ageVerificationRouter } from "./ageVerification";
+import { ageVerificationRouter } from "./ageVerification.js";
 
 describe("age verification enforcement", () => {
   it("rejects account creation for users under 13", async () => {

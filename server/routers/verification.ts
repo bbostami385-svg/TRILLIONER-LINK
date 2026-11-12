@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { protectedProcedure, adminProcedure, publicProcedure, router } from "../_core/trpc";
-import { verificationBadges, users } from "../../drizzle/schema";
+import { protectedProcedure, adminProcedure, publicProcedure, router } from "../_core/trpc.js";
+import { verificationBadges, users } from "../../drizzle/schema.js";
 import { eq } from "drizzle-orm";
-import { getDb } from "../db";
+import { getDb } from "../db.js";
 
 export const verificationRouter = router({
   // Request verification

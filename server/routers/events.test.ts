@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shouldNotifyEventCreator } from "./events";
+import { shouldNotifyEventCreator } from "./events.js";
 
 describe("Event RSVP notifications", () => {
   it("notifies a creator when a new attendee responds", () => {

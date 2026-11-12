@@ -1,7 +1,7 @@
-import { router, protectedProcedure } from "../_core/trpc";
+import { router, protectedProcedure } from "../_core/trpc.js";
 import { z } from "zod";
-import { getRequiredDb } from "../db";
-import { reactions } from "../../drizzle/schema";
+import { getRequiredDb } from "../db.js";
+import { reactions } from "../../drizzle/schema.js";
 import { and, desc, eq } from "drizzle-orm";
 
 const reactionTypes = ["heart", "laugh", "sad", "angry", "wow"] as const;

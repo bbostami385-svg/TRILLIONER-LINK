@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { liveStreamRouter } from "./liveStream";
-import * as dbModule from "../db";
+import { liveStreamRouter } from "./liveStream.js";
+import * as dbModule from "../db.js";
 
-vi.mock("../db");
+vi.mock("../db.js");
 
 function createDb() {
   const values = vi.fn().mockResolvedValue([{ insertId: 1 }]);

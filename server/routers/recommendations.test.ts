@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { scoreFreshness } from "./recommendations";
+import { scoreFreshness } from "./recommendations.js";
 
 describe("recommendation scoring", () => {
   it("prioritizes stronger engagement when content age is equal", () => {

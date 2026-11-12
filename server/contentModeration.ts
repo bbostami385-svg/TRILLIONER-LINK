@@ -1,5 +1,5 @@
 import { TRPCError } from "@trpc/server";
-import { invokeLLM, type MessageContent } from "./_core/llm";
+import { invokeLLM, type MessageContent } from "./_core/llm.js";
 
 const DISALLOWED_TERMS = [
   "child sexual abuse",

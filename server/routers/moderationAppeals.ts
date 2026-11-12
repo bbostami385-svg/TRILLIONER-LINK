@@ -1,9 +1,9 @@
 import { and, count, desc, eq, inArray } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
-import { getRequiredDb } from "../db";
-import { moderationAppeals, notifications } from "../../drizzle/schema";
+import { protectedProcedure, router } from "../_core/trpc.js";
+import { getRequiredDb } from "../db.js";
+import { moderationAppeals, notifications } from "../../drizzle/schema.js";
 
 export const moderationAppealAdminFilterSchema = z.object({ status: z.enum(["pending", "approved", "rejected", "all"]).default("pending"), sort: z.enum(["newest", "oldest"]).default("newest"), page: z.number().int().min(1).default(1), limit: z.number().int().min(1).max(100).default(25) });
 

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { calculateAge, validateDateOfBirth } from "./routers/ageVerification";
-import { calculateLevel } from "./routers/levels";
-import { getLevelProgress } from "../client/src/lib/levelUtils";
+import { calculateAge, validateDateOfBirth } from "./routers/ageVerification.js";
+import { calculateLevel } from "./routers/levels.js";
+import { getLevelProgress } from "../client/src/lib/levelUtils.js";
 
 describe("verification rules", () => {
   it("rejects a future date of birth", () => {

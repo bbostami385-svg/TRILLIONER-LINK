@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import { storagePut } from "./storage";
+import { storagePut } from "./storage.js";
 
 const DATA_URL_PATTERN = /^data:([^;,]+);base64,([\s\S]+)$/;
 

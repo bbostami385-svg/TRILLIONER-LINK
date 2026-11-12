@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { and, desc, eq, inArray } from "drizzle-orm";
-import { follows, subscriptions, subscriptionCollectionMembers, users, videos } from "../../drizzle/schema";
-import { getRequiredDb } from "../db";
-import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
-import { assertPublishable } from "../contentModeration";
-import { storagePut } from "../storage";
+import { follows, subscriptions, subscriptionCollectionMembers, users, videos } from "../../drizzle/schema.js";
+import { getRequiredDb } from "../db.js";
+import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
+import { assertPublishable } from "../contentModeration.js";
+import { storagePut } from "../storage.js";
 import {
   createVideo,
   getVideoById,
@@ -17,7 +17,7 @@ import {
   hasUserLiked,
   getCommentsByVideoId,
   createComment,
-} from "../db";
+} from "../db.js";
 
 export const videosRouter = router({
   // Get trending videos

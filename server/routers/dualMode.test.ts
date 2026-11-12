@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { dualModeRouter } from "./dualMode";
-import * as dbModule from "../db";
+import { dualModeRouter } from "./dualMode.js";
+import * as dbModule from "../db.js";
 
-vi.mock("../db");
+vi.mock("../db.js");
 
 function createMockDb() {
   const where = vi.fn().mockResolvedValue({});
@@ -243,7 +243,7 @@ describe("audience progression integration", () => {
       update: vi.fn(() => ({ set })),
       insert: vi.fn(() => ({ values })),
     };
-    const { syncLevelForAudience } = await import("./dualMode");
+    const { syncLevelForAudience } = await import("./dualMode.js");
     await syncLevelForAudience(db as never, 7, 50);
     expect(set).toHaveBeenCalledWith(expect.objectContaining({ currentLevel: 2, totalFollowers: 50, levelUpCount: 1 }));
     expect(values).toHaveBeenCalledWith(expect.objectContaining({ userId: 7, type: "level_up" }));

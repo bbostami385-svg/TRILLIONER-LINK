@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { eq, sql } from "drizzle-orm";
-import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
+import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
 import {
   followUser,
   unfollowUser,
@@ -8,8 +8,8 @@ import {
   getFollowers,
   getFollowing,
   getDb,
-} from "../db";
-import { users } from "../../drizzle/schema";
+} from "../db.js";
+import { users } from "../../drizzle/schema.js";
 
 export const usersRouter = router({
   // Get user profile by ID

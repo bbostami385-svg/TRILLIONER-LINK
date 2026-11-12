@@ -1,9 +1,9 @@
-import { router, protectedProcedure, publicProcedure } from "../_core/trpc";
+import { router, protectedProcedure, publicProcedure } from "../_core/trpc.js";
 import { z } from "zod";
-import { getDb } from "../db";
-import { comments, follows, posts, socialLinkClicks, subscriptions, users, videos } from "../../drizzle/schema";
+import { getDb } from "../db.js";
+import { comments, follows, posts, socialLinkClicks, subscriptions, users, videos } from "../../drizzle/schema.js";
 import { eq } from "drizzle-orm";
-import { buildHandleCandidates, handleSchema, normalizeHandle, validateHandle } from "../handleUtils";
+import { buildHandleCandidates, handleSchema, normalizeHandle, validateHandle } from "../handleUtils.js";
 import { count, inArray, sum } from "drizzle-orm";
 
 const socialProviders = ["facebook", "instagram", "twitter", "youtube", "tiktok"] as const;

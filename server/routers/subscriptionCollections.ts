@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { and, asc, eq } from "drizzle-orm";
-import { subscriptionCollectionMembers, subscriptionCollections, subscriptions, users } from "../../drizzle/schema";
-import { getRequiredDb } from "../db";
-import { protectedProcedure, router } from "../_core/trpc";
+import { subscriptionCollectionMembers, subscriptionCollections, subscriptions, users } from "../../drizzle/schema.js";
+import { getRequiredDb } from "../db.js";
+import { protectedProcedure, router } from "../_core/trpc.js";
 
 async function ownedCollection(db: Awaited<ReturnType<typeof getRequiredDb>>, collectionId: number, userId: number) {
   const [collection] = await db.select().from(subscriptionCollections).where(and(eq(subscriptionCollections.id, collectionId), eq(subscriptionCollections.userId, userId))).limit(1);

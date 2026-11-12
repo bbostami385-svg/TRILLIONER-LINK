@@ -1,9 +1,9 @@
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq } from "drizzle-orm";
 import { z } from "zod";
-import { copyrightClaims, videoProtectionSettings, videos } from "../../drizzle/schema";
-import { getRequiredDb } from "../db";
-import { adminProcedure, protectedProcedure, publicProcedure, router } from "../_core/trpc";
+import { copyrightClaims, videoProtectionSettings, videos } from "../../drizzle/schema.js";
+import { getRequiredDb } from "../db.js";
+import { adminProcedure, protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
 
 const claimType = z.enum(["copyright", "unauthorized_reupload", "privacy_screenshot", "privacy_recording", "privacy_call_capture"]);
 const claimStatus = z.enum(["pending", "under_review", "actioned", "rejected"]);

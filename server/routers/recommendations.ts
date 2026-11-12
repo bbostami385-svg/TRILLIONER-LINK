@@ -1,8 +1,8 @@
 import { and, desc, eq, ne, sql } from "drizzle-orm";
-import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { router, publicProcedure, protectedProcedure } from "../_core/trpc.js";
 import { z } from "zod";
-import { getRequiredDb } from "../db";
-import { follows, posts, recommendationInteractions, subscriptions, users, videos } from "../../drizzle/schema";
+import { getRequiredDb } from "../db.js";
+import { follows, posts, recommendationInteractions, subscriptions, users, videos } from "../../drizzle/schema.js";
 
 const pageInput = z.object({ limit: z.number().int().min(1).max(100).default(20), offset: z.number().int().nonnegative().default(0) });
 export const scoreFreshness = (createdAt: Date | null, engagement: number) => {

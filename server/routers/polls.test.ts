@@ -1,8 +1,8 @@
 import { describe, expect, it, vi, beforeEach } from "vitest";
-import { pollsRouter } from "./polls";
-import * as dbModule from "../db";
+import { pollsRouter } from "./polls.js";
+import * as dbModule from "../db.js";
 
-vi.mock("../db");
+vi.mock("../db.js");
 
 function selectChain<T>(result: T) {
   const chain = {

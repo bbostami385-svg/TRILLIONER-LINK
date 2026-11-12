@@ -3,12 +3,12 @@ import {
   challengeSchema,
   reviewSortSchema as livenessSortSchema,
   reviewStatusSchema as livenessStatusSchema,
-} from "./routers/humanVerification";
+} from "./routers/humanVerification.js";
 import {
   documentTypeSchema,
   reviewSortSchema as kycSortSchema,
   reviewStatusSchema as kycStatusSchema,
-} from "./routers/kyc";
+} from "./routers/kyc.js";
 
 describe("admin verification review filters", () => {
   it("accepts every supported review status", () => {

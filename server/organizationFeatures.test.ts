@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { creatorPlaylistsRouter } from "./routers/creatorPlaylists";
-import { subscriptionCollectionsRouter } from "./routers/subscriptionCollections";
+import { creatorPlaylistsRouter } from "./routers/creatorPlaylists.js";
+import { subscriptionCollectionsRouter } from "./routers/subscriptionCollections.js";
 
 const authenticated = { user: { id: 1 } } as any;
 

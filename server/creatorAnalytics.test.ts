@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { creatorAnalyticsRouter } from "./routers/creatorAnalytics";
-import * as db from "./db";
+import { creatorAnalyticsRouter } from "./routers/creatorAnalytics.js";
+import * as db from "./db.js";
 
-vi.mock("./db");
+vi.mock("./db.js");
 
 describe("creator analytics snapshots", () => {
   it("returns only the authenticated creator's date-bounded snapshots", async () => {

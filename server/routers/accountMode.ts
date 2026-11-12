@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { eq } from "drizzle-orm";
-import { router, protectedProcedure, publicProcedure } from "../_core/trpc";
-import { getRequiredDb } from "../db";
-import { users } from "../../drizzle/schema";
+import { router, protectedProcedure, publicProcedure } from "../_core/trpc.js";
+import { getRequiredDb } from "../db.js";
+import { users } from "../../drizzle/schema.js";
 
 const modeSchema = z.enum(["social", "creator"]);
 

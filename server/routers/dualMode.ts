@@ -1,10 +1,10 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { and, eq } from "drizzle-orm";
-import { protectedProcedure, router } from "../_core/trpc";
-import { getRequiredDb } from "../db";
-import { follows, notifications, subscriptions, userLevels, userModePreferences, users } from "../../drizzle/schema";
-import { calculateLevel } from "./levels";
+import { protectedProcedure, router } from "../_core/trpc.js";
+import { getRequiredDb } from "../db.js";
+import { follows, notifications, subscriptions, userLevels, userModePreferences, users } from "../../drizzle/schema.js";
+import { calculateLevel } from "./levels.js";
 
 const modeSchema = z.enum(["social", "creator"]);
 const idSchema = z.number().int().positive();

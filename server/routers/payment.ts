@@ -1,9 +1,9 @@
-import { router, publicProcedure, protectedProcedure } from "../_core/trpc";
+import { router, publicProcedure, protectedProcedure } from "../_core/trpc.js";
 import { z } from "zod";
 import axios from "axios";
 import { and, desc, eq, inArray } from "drizzle-orm";
-import { getDb } from "../db";
-import { marketplaceProducts, marketplaceTransactions } from "../../drizzle/schema";
+import { getDb } from "../db.js";
+import { marketplaceProducts, marketplaceTransactions } from "../../drizzle/schema.js";
 
 const SSLCOMMERZ_API_URL = process.env.SSLCOMMERZ_API_URL || "https://sandbox.sslcommerz.com/gwprocess/v4/api.php";
 const SSLCOMMERZ_STORE_ID = process.env.SSLCOMMERZ_STORE_ID || "";

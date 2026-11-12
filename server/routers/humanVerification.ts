@@ -1,11 +1,11 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { and, asc, desc, eq, gte, inArray, like, lt, or } from "drizzle-orm";
-import { adminProcedure, protectedProcedure, router } from "../_core/trpc";
-import { getRequiredDb } from "../db";
-import { persistVerificationMedia } from "../verificationMedia";
-import { assessLivenessRisk } from "../livenessSignals";
-import { faceLivenessRecords, kycDocuments, livenessChallenge, users, verificationAuditLogs } from "../../drizzle/schema";
+import { adminProcedure, protectedProcedure, router } from "../_core/trpc.js";
+import { getRequiredDb } from "../db.js";
+import { persistVerificationMedia } from "../verificationMedia.js";
+import { assessLivenessRisk } from "../livenessSignals.js";
+import { faceLivenessRecords, kycDocuments, livenessChallenge, users, verificationAuditLogs } from "../../drizzle/schema.js";
 
 export const challengeSchema = z.enum(["nod", "turn_left", "turn_right", "blink"]);
 const metadataSchema = z.record(z.string(), z.unknown()).optional();

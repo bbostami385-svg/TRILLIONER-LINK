@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { adminMediaRouter } from "./routers/adminMedia";
+import { adminMediaRouter } from "./routers/adminMedia.js";
 
 describe("admin media dashboard", () => {
   it("rejects non-admin users before reading upload data", async () => {

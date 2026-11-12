@@ -1,8 +1,8 @@
 import { and, desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
-import { profileRewards, users } from "../../drizzle/schema";
-import { getRequiredDb } from "../db";
-import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
+import { profileRewards, users } from "../../drizzle/schema.js";
+import { getRequiredDb } from "../db.js";
+import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
 
 export const profileRewardCatalog = [
   { id: "signal-scout", type: "badge" as const, name: "Signal Scout", description: "A verified connector badge for early community builders.", cost: 50, accent: "cyan" },

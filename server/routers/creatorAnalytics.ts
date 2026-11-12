@@ -1,8 +1,8 @@
 import { and, desc, eq, gte, lte, sql } from "drizzle-orm";
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
-import { getRequiredDb } from "../db";
-import { creatorAnalyticsSnapshots, posts, socialLinkClicks, subscriptions, videos } from "../../drizzle/schema";
+import { protectedProcedure, router } from "../_core/trpc.js";
+import { getRequiredDb } from "../db.js";
+import { creatorAnalyticsSnapshots, posts, socialLinkClicks, subscriptions, videos } from "../../drizzle/schema.js";
 
 const dateInput = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Dates must use YYYY-MM-DD format.");
 const categoryInput = z.string().trim().min(1).max(80);

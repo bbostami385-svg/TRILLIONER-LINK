@@ -1,9 +1,9 @@
 import { createHash, randomBytes } from "node:crypto";
 import { and, count, desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
-import { friendInvitations, follows, notifications, users } from "../../drizzle/schema";
-import { getRequiredDb } from "../db";
-import { protectedProcedure, router } from "../_core/trpc";
+import { friendInvitations, follows, notifications, users } from "../../drizzle/schema.js";
+import { getRequiredDb } from "../db.js";
+import { protectedProcedure, router } from "../_core/trpc.js";
 
 export const invitationTokenSchema = z.string().regex(/^[A-Za-z0-9_-]{32,128}$/);
 export const INVITE_POINTS_PER_JOIN = 10;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { assessLivenessRisk } from "./livenessSignals";
+import { assessLivenessRisk } from "./livenessSignals.js";
 
 describe("assessLivenessRisk", () => {
   it("flags missing metadata as review signals", () => {

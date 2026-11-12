@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { copyrightRouter } from "./copyright";
-import * as db from "../db";
+import { copyrightRouter } from "./copyright.js";
+import * as db from "../db.js";
 
-vi.mock("../db", () => ({ getRequiredDb: vi.fn() }));
+vi.mock("../db.js", () => ({ getRequiredDb: vi.fn() }));
 
 const caller = (user: { id: number; role: "user" | "admin" }) => copyrightRouter.createCaller({ user } as any);
 const chain = (value: unknown) => ({ from: vi.fn().mockReturnThis(), where: vi.fn().mockReturnThis(), orderBy: vi.fn().mockReturnThis(), limit: vi.fn().mockResolvedValue(value) });

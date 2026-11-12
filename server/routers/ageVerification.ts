@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { desc, eq } from "drizzle-orm";
-import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
-import { getRequiredDb } from "../db";
-import { ageVerificationRecords, faceVerificationRecords, users } from "../../drizzle/schema";
+import { publicProcedure, protectedProcedure, router } from "../_core/trpc.js";
+import { getRequiredDb } from "../db.js";
+import { ageVerificationRecords, faceVerificationRecords, users } from "../../drizzle/schema.js";
 
 export function calculateAge(dateOfBirth: Date): number {
   const today = new Date();

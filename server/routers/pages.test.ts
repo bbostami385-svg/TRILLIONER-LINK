@@ -1,8 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { pagesRouter } from "./pages";
-import * as dbModule from "../db";
+import { pagesRouter } from "./pages.js";
+import * as dbModule from "../db.js";
 
-vi.mock("../db", () => ({ getDb: vi.fn() }));
+vi.mock("../db.js", () => ({ getDb: vi.fn() }));
 const caller = () => pagesRouter.createCaller({ user: { id: 7 } } as any);
 
 describe("Pages follower relationships", () => {

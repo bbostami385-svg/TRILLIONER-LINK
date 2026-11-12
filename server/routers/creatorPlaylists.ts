@@ -1,8 +1,8 @@
 import { z } from "zod";
 import { and, desc, eq } from "drizzle-orm";
-import { collections, savedItems, users, videos } from "../../drizzle/schema";
-import { getRequiredDb } from "../db";
-import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
+import { collections, savedItems, users, videos } from "../../drizzle/schema.js";
+import { getRequiredDb } from "../db.js";
+import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
 
 async function assertCreator(db: Awaited<ReturnType<typeof getRequiredDb>>, userId: number) {
   const [user] = await db.select({ accountMode: users.accountMode }).from(users).where(eq(users.id, userId)).limit(1);

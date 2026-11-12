@@ -1,9 +1,9 @@
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq, sql } from "drizzle-orm";
 import { z } from "zod";
-import { liveStreams, streamChatMessages, users } from "../../drizzle/schema";
-import { getRequiredDb } from "../db";
-import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
+import { liveStreams, streamChatMessages, users } from "../../drizzle/schema.js";
+import { getRequiredDb } from "../db.js";
+import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
 
 const streamIdInput = z.object({ streamId: z.string().min(1).max(120) });
 const pageInput = z.object({ limit: z.number().int().min(1).max(50).default(20), offset: z.number().int().nonnegative().default(0) });

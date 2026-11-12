@@ -4,8 +4,8 @@ import {
   InsertUser, users, posts, messages, conversations, likes, follows, 
   videos, stories, comments, notifications, hashtags, postHashtags,
   Post, Message, Conversation, Like, Follow, Video, Story, Comment, Notification, Hashtag
-} from "../drizzle/schema";
-import { ENV } from './_core/env';
+} from "../drizzle/schema.js";
+import { ENV } from './_core/env.js';
 
 let _db: ReturnType<typeof drizzle> | null = null;
 

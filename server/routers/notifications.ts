@@ -1,9 +1,9 @@
 import { and, desc, eq, inArray, isNull } from "drizzle-orm";
 import { z } from "zod";
-import { protectedProcedure, router } from "../_core/trpc";
-import { getRequiredDb } from "../db";
-import { notifications, users } from "../../drizzle/schema";
-import { getNotifications, getUnreadNotifications, markAllNotificationsAsRead } from "../db";
+import { protectedProcedure, router } from "../_core/trpc.js";
+import { getRequiredDb } from "../db.js";
+import { notifications, users } from "../../drizzle/schema.js";
+import { getNotifications, getUnreadNotifications, markAllNotificationsAsRead } from "../db.js";
 
 const notificationType = z.enum(["like", "comment", "follow", "subscribe", "share", "mention", "appeal_result", "verification_reminder"]);
 const notificationCategory = z.enum(["all", "subscriptions", "appeals", "verification", "social"]);

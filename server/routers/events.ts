@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
-import { events, eventRsvps, users, notifications } from "../../drizzle/schema";
+import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
+import { events, eventRsvps, users, notifications } from "../../drizzle/schema.js";
 import { eq, and, gte, lte } from "drizzle-orm";
-import { getDb } from "../db";
+import { getDb } from "../db.js";
 
 export const shouldNotifyEventCreator = (existingStatus: string | undefined, nextStatus: string, creatorId: number, attendeeId: number) => creatorId !== attendeeId && existingStatus !== nextStatus;
 

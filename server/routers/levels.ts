@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { desc, eq } from "drizzle-orm";
-import { protectedProcedure, router } from "../_core/trpc";
-import { getRequiredDb } from "../db";
-import { userLevels } from "../../drizzle/schema";
+import { protectedProcedure, router } from "../_core/trpc.js";
+import { getRequiredDb } from "../db.js";
+import { userLevels } from "../../drizzle/schema.js";
 
 export const LEVEL_THRESHOLDS: Record<number, number> = {
   1: 0,

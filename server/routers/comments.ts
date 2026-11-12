@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
-import { assertPublishable } from "../contentModeration";
+import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
+import { assertPublishable } from "../contentModeration.js";
 import {
   createComment,
   getCommentsByPostId,
@@ -10,7 +10,7 @@ import {
   addLike,
   removeLike,
   hasUserLiked,
-} from "../db";
+} from "../db.js";
 
 export const commentsRouter = router({
   // Get comments for a post

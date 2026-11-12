@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { appRouter } from "./routers";
+import { appRouter } from "./routers.js";
 
 describe("root router composition", () => {
   it("exposes the core social, creator, marketplace, and verification namespaces", () => {

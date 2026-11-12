@@ -1,16 +1,16 @@
 import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { and, desc, eq } from "drizzle-orm";
-import { protectedProcedure, router } from "../_core/trpc";
-import { getRequiredDb } from "../db";
-import { accountLinkingRecords, linkedAccounts, users } from "../../drizzle/schema";
+import { protectedProcedure, router } from "../_core/trpc.js";
+import { getRequiredDb } from "../db.js";
+import { accountLinkingRecords, linkedAccounts, users } from "../../drizzle/schema.js";
 import {
   buildAuthorizationUrl,
   exchangeCode,
   fetchProviderProfile,
   verifyOAuthState,
   type SocialProvider,
-} from "../socialOAuth";
+} from "../socialOAuth.js";
 
 const providerSchema = z.enum(["google", "youtube", "facebook", "instagram", "tiktok"]);
 const safeAccountSelection = {

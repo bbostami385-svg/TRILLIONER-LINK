@@ -2,17 +2,17 @@ import "dotenv/config";
 import express from "express";
 import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
-import { registerOAuthRoutes } from "./oauth";
-import { registerSocialOAuthRoutes } from "../socialCallback";
+import { registerOAuthRoutes } from "./oauth.js";
+import { registerSocialOAuthRoutes } from "../socialCallback.js";
 import { appRouter } from "../routers.js";
-import { createContext } from "./context";
-import { serveStatic, setupVite } from "./vite";
-import { setupWebSocket } from "../websocket";
+import { createContext } from "./context.js";
+import { serveStatic, setupVite } from "./vite.js";
+import { setupWebSocket } from "../websocket.js";
 import { COOKIE_NAME, ONE_YEAR_MS } from "../../shared/const.js";
-import { getSessionCookieOptions } from "./cookies";
-import { sdk } from "./sdk";
-import { getDb, getUserByOpenId, upsertUser } from "../db";
-import { users } from "../../drizzle/schema";
+import { getSessionCookieOptions } from "./cookies.js";
+import { sdk } from "./sdk.js";
+import { getDb, getUserByOpenId, upsertUser } from "../db.js";
+import { users } from "../../drizzle/schema.js";
 import { eq } from "drizzle-orm";
 
 function isPortAvailable(port: number): Promise<boolean> {

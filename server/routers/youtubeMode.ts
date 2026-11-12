@@ -1,7 +1,7 @@
-import { router, protectedProcedure } from "../_core/trpc";
+import { router, protectedProcedure } from "../_core/trpc.js";
 import { z } from "zod";
-import { getDb } from "../db";
-import { users, subscriptions } from "../../drizzle/schema";
+import { getDb } from "../db.js";
+import { users, subscriptions } from "../../drizzle/schema.js";
 import { eq, and } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 

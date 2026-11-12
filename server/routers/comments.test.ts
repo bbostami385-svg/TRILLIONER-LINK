@@ -1,10 +1,10 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { commentsRouter } from './comments';
-import * as db from '../db';
-import * as moderation from '../contentModeration';
+import { commentsRouter } from './comments.js';
+import * as db from '../db.js';
+import * as moderation from '../contentModeration.js';
 
-vi.mock('../db');
-vi.mock('../contentModeration', () => ({ assertPublishable: vi.fn(async () => ({ decision: 'allow', category: 'clean', confidence: 1, reason: 'test' })) }));
+vi.mock('../db.js');
+vi.mock('../contentModeration.js', () => ({ assertPublishable: vi.fn(async () => ({ decision: 'allow', category: 'clean', confidence: 1, reason: 'test' })) }));
 
 describe('Comments Router', () => {
   beforeEach(() => {

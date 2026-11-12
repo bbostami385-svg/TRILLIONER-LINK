@@ -1,6 +1,6 @@
 import { z } from "zod";
-import { publicProcedure, protectedProcedure, router } from "../_core/trpc";
-import { assertPublishable } from "../contentModeration";
+import { publicProcedure, protectedProcedure, router } from "../_core/trpc.js";
+import { assertPublishable } from "../contentModeration.js";
 import {
   createPost,
   getPostsByUserId,
@@ -10,7 +10,7 @@ import {
   addLike,
   removeLike,
   hasUserLiked,
-} from "../db";
+} from "../db.js";
 
 export const feedRouter = router({
   // Get all posts for the feed

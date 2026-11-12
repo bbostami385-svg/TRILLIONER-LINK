@@ -1,8 +1,8 @@
 import { describe, expect, it, vi } from "vitest";
-import { levelsRouter } from "./levels";
-import * as db from "../db";
+import { levelsRouter } from "./levels.js";
+import * as db from "../db.js";
 
-vi.mock("../db", () => ({ getRequiredDb: vi.fn() }));
+vi.mock("../db.js", () => ({ getRequiredDb: vi.fn() }));
 
 const caller = () => levelsRouter.createCaller({ user: { id: 12, role: "user" } } as any);
 

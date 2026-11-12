@@ -1,8 +1,8 @@
 import { Server, Socket } from "socket.io";
 import { createServer } from "http";
 import express from "express";
-import { messages, conversations } from "../drizzle/schema";
-import { getDb } from "./db";
+import { messages, conversations } from "../drizzle/schema.js";
+import { getDb } from "./db.js";
 import { eq, and } from "drizzle-orm";
 
 interface ConnectedUser {

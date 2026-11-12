@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vitest";
-import { moderationRouter } from "./moderation";
-import * as moderation from "../contentModeration";
-import * as db from "../db";
+import { moderationRouter } from "./moderation.js";
+import * as moderation from "../contentModeration.js";
+import * as db from "../db.js";
 
-vi.mock("../contentModeration");
-vi.mock("../db", () => ({ getRequiredDb: vi.fn() }));
+vi.mock("../contentModeration.js");
+vi.mock("../db.js", () => ({ getRequiredDb: vi.fn() }));
 
 const caller = (user: { id: number; role: "user" | "admin" }) => moderationRouter.createCaller({ user } as any);
 const selectChain = (value: unknown) => ({ from: vi.fn().mockReturnThis(), where: vi.fn().mockReturnThis(), orderBy: vi.fn().mockReturnThis(), limit: vi.fn().mockResolvedValue(value), offset: vi.fn().mockResolvedValue(value) });

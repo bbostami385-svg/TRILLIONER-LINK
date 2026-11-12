@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
-import { moderateContent } from "./contentModeration";
+import { moderateContent } from "./contentModeration.js";
 
-vi.mock("./_core/llm", () => ({
+vi.mock("./_core/llm.js", () => ({
   invokeLLM: vi.fn(async () => ({
     choices: [{ message: { content: JSON.stringify({ decision: "allow", category: "clean", reason: "Safe", confidence: 0.99 }) } }],
   })),

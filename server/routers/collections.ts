@@ -1,8 +1,8 @@
 import { z } from "zod";
-import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
-import { collections, savedItems, posts, videos, reels } from "../../drizzle/schema";
+import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
+import { collections, savedItems, posts, videos, reels } from "../../drizzle/schema.js";
 import { eq, and } from "drizzle-orm";
-import { getDb } from "../db";
+import { getDb } from "../db.js";
 
 export const collectionsRouter = router({
   // Create collection

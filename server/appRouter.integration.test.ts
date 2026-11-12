@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { appRouter } from "./routers";
-import * as dbModule from "./db";
+import { appRouter } from "./routers.js";
+import * as dbModule from "./db.js";
 
-vi.mock("./db");
-vi.mock("./contentModeration", () => ({
+vi.mock("./db.js");
+vi.mock("./contentModeration.js", () => ({
   assertPublishable: vi.fn().mockResolvedValue({ decision: "allow", category: "clean", reason: "Test content allowed.", confidence: 1 }),
 }));
 

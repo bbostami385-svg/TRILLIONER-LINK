@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { sanitizeKycOcrForStorage, type KycOcrSignals } from "./kycOcr";
+import { sanitizeKycOcrForStorage, type KycOcrSignals } from "./kycOcr.js";
 
 describe("KYC OCR privacy contract", () => {
   it("stores minimized signals and never stores full extracted identity fields", () => {

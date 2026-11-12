@@ -1,9 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { paymentRouter } from "./payment";
-import * as dbModule from "../db";
+import { paymentRouter } from "./payment.js";
+import * as dbModule from "../db.js";
 import axios from "axios";
 
-vi.mock("../db", () => ({ getDb: vi.fn() }));
+vi.mock("../db.js", () => ({ getDb: vi.fn() }));
 vi.mock("axios", () => ({ default: { get: vi.fn(), post: vi.fn() } }));
 
 const caller = () => paymentRouter.createCaller({ user: { id: 42 } } as any);

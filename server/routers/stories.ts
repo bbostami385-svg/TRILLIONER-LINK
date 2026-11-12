@@ -1,14 +1,14 @@
 import { z } from "zod";
-import { protectedProcedure, publicProcedure, router } from "../_core/trpc";
-import { stories } from "../../drizzle/schema";
+import { protectedProcedure, publicProcedure, router } from "../_core/trpc.js";
+import { stories } from "../../drizzle/schema.js";
 import { eq } from "drizzle-orm";
-import { getDb } from "../db";
+import { getDb } from "../db.js";
 import {
   createStory,
   getStoriesByUserId,
   getFollowingStories,
   incrementStoryViews,
-} from "../db";
+} from "../db.js";
 
 export const isValidStoryShareSource = (mediaType: "image" | "video", sourceType: "video" | "reel") => mediaType === "video" && (sourceType === "video" || sourceType === "reel");
 

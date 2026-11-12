@@ -1,14 +1,14 @@
 import { z } from "zod";
 import { eq } from "drizzle-orm";
-import { protectedProcedure, router } from "../_core/trpc";
+import { protectedProcedure, router } from "../_core/trpc.js";
 import {
   createMessage,
   getMessagesByConversation,
   getOrCreateConversation,
   getUserConversations,
   getDb,
-} from "../db";
-import { conversations } from "../../drizzle/schema";
+} from "../db.js";
+import { conversations } from "../../drizzle/schema.js";
 
 export const messagesRouter = router({
   // Get all conversations for the current user

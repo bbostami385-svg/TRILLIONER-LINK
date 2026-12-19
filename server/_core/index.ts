@@ -2,7 +2,6 @@ import "dotenv/config";
 import express from "express";
 import net from "net";
 import { createExpressMiddleware } from "@trpc/server/adapters/express";
-import { registerOAuthRoutes } from "./oauth.js";
 import { registerSocialOAuthRoutes } from "../socialCallback.js";
 import { appRouter } from "../routers.js";
 import { createContext } from "./context.js";
@@ -40,8 +39,6 @@ async function startServer() {
   // Configure body parser with larger size limit for file uploads
   app.use(express.json({ limit: "50mb" }));
   app.use(express.urlencoded({ limit: "50mb", extended: true }));
-  // OAuth callback under /api/oauth/callback
-  registerOAuthRoutes(app);
   registerSocialOAuthRoutes(app);
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true, service: "trillioner-link-api", environment: process.env.NODE_ENV ?? "development", timestamp: new Date().toISOString() });

@@ -19,5 +19,5 @@ function getFirebaseApp() {
 /** Verify a Firebase ID token on the server before issuing an app session. */
 export async function verifyFirebaseIdToken(idToken: string) {
   if (!idToken.trim()) throw new Error("A Firebase ID token is required.");
-  return getAuth(getFirebaseApp()).verifyIdToken(idToken, true);
+  return getAuth(getFirebaseApp()).verifyIdToken(idToken);
 }
